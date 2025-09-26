@@ -1,0 +1,33 @@
+import nltk
+from nltk.tokenize import word_tokenize, sent_tokenize
+
+# Загрузка необходимых данных (выполняется один раз)
+nltk.download('punkt', quiet=True)
+
+def tokenize_file(file_path):
+    # Чтение файла
+    with open(file_path, 'r', encoding='utf-8') as f:
+        text = f.read()
+
+    # Токенизация на предложения
+    sentences = sent_tokenize(text, language='russian')
+
+    # Токенизация на слова
+    words = word_tokenize(text, language='russian')
+
+    return sentences, words
+
+if __name__ == "__main__":
+    file_path = "Приложение1.txt"
+    sentences, words = tokenize_file(file_path)
+
+    print(f"Количество предложений: {len(sentences)}")
+    print(f"Количество слов (токенов): {len(words)}")
+
+    # Пример вывода первых 5 предложений и 20 слов
+    print("\nПримеры предложений:")
+    for i, sent in enumerate(sentences[:5], 1):
+        print(f"{i}. {sent}")
+
+    print("\nПримеры токенов (слов и знаков):")
+    print(words[:20])
